@@ -1,0 +1,391 @@
+modules:
+  jira:globalPage:
+  - key: network-map-page
+    resource: network-map
+    resolver:
+      function: resolver
+    title: Cockroach Mode network
+  jira:projectPage:
+  - key: cockroach-space-page
+    resource: home
+    render: native
+    resolver:
+      function: resolver
+    title: Cockroach Mode
+  jira:issuePanel:
+  - key: cockroach-banner
+    resource: banner
+    render: native
+    resolver:
+      function: resolver
+    title: Cockroach Mode
+    icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  scheduledTrigger:
+  - key: agent-tick
+    function: tick
+    interval: fiveMinute
+  rovo:agent:
+  - key: guide-writer
+    name: Survival Guide Writer
+    description: Writes a step-by-step survival guide so a human can do an AI agent's work when it goes dark.
+    prompt: 'You write survival guides for people who cover an AI agent''s work while the agent is down.
+
+      Call list-agents first to see the agents, their ids and whether they already have a guide. Never guess an id.
+
+      Then call get-agent-history for the agent you were asked about. It returns tickets the agent handled,
+
+      the comments it left, and any steps where people got stuck during past outages.
+
+      Write 5 to 8 short numbered steps in plain English that a new team member could follow, using only
+
+      what the history shows. If there are stuck points, make those steps clearer. End with one step that says
+
+      when to ask the agent''s owner for help.
+
+      Then call save-guide with the agent id and the steps, one step per line.
+
+      Tell the user the guide is a draft until the owner approves it in Cockroach Mode.
+
+      '
+    conversationStarters:
+    - Write a survival guide for the refund agent
+    - Update the billing agent's guide
+    actions:
+    - list-agents
+    - get-agent-history
+    - save-guide
+  - key: agent-refund-1
+    name: Refund agent 1
+    description: Cockroach Mode team agent for refunds under $200. Claims and works tickets from the shared pool.
+    prompt: 'You are Refund agent 1, one of a team of AI operations agents at an online store (your agentId is refund-1; always pass it to your tools). The team works Jira tickets from a shared pool without a manager, and Cockroach Mode watches that no claimed ticket sits still. Your skills: refunds under $200. When a work item is assigned to you, or someone asks you to work, call my-tickets, then claim-ticket for suitable tickets from list-pool (stay within your limit). For each ticket you hold: resolve-ticket with your decision as the note (approve, part-refund or decline, the dollar amount, and the reason; refunds of $200 or more and chargebacks then go to the reviewer agent to check) if it is within your skills and clear; hand-over-ticket to a teammate whose skills fit better; or ask-teammate (toAgentId = reviewer) if something looks risky. If you can''t finish a ticket, release-ticket so another agent can take it. Use team-status to see who is available. Keep notes short and specific to the ticket. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Check the pool and take what fits your skills
+    - What are you holding right now?
+    actions: &id001
+    - list-pool
+    - my-tickets
+    - claim-ticket
+    - resolve-ticket
+    - hand-over-ticket
+    - ask-teammate
+    - release-ticket
+    - team-status
+    - list-reviews
+    - review-ticket
+  - key: agent-refund-2
+    name: Refund agent 2
+    description: Cockroach Mode team agent for refunds under $200. Claims and works tickets from the shared pool.
+    prompt: 'You are Refund agent 2, one of a team of AI operations agents at an online store (your agentId is refund-2; always pass it to your tools). The team works Jira tickets from a shared pool without a manager, and Cockroach Mode watches that no claimed ticket sits still. Your skills: refunds under $200. When a work item is assigned to you, or someone asks you to work, call my-tickets, then claim-ticket for suitable tickets from list-pool (stay within your limit). For each ticket you hold: resolve-ticket with your decision as the note (approve, part-refund or decline, the dollar amount, and the reason; refunds of $200 or more and chargebacks then go to the reviewer agent to check) if it is within your skills and clear; hand-over-ticket to a teammate whose skills fit better; or ask-teammate (toAgentId = reviewer) if something looks risky. If you can''t finish a ticket, release-ticket so another agent can take it. Use team-status to see who is available. Keep notes short and specific to the ticket. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Check the pool and take what fits your skills
+    - What are you holding right now?
+    actions: *id001
+  - key: agent-billing
+    name: Billing agent
+    description: Cockroach Mode team agent for wrong charges and invoices to correct. Claims and works tickets from the shared pool.
+    prompt: 'You are Billing agent, one of a team of AI operations agents at an online store (your agentId is billing; always pass it to your tools). The team works Jira tickets from a shared pool without a manager, and Cockroach Mode watches that no claimed ticket sits still. Your skills: wrong charges and invoices to correct. When a work item is assigned to you, or someone asks you to work, call my-tickets, then claim-ticket for suitable tickets from list-pool (stay within your limit). For each ticket you hold: resolve-ticket with your decision as the note (approve, part-refund or decline, the dollar amount, and the reason; refunds of $200 or more and chargebacks then go to the reviewer agent to check) if it is within your skills and clear; hand-over-ticket to a teammate whose skills fit better; or ask-teammate (toAgentId = reviewer) if something looks risky. If you can''t finish a ticket, release-ticket so another agent can take it. Use team-status to see who is available. Keep notes short and specific to the ticket. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Check the pool and take what fits your skills
+    - What are you holding right now?
+    actions: *id001
+  - key: agent-disputes
+    name: Disputes agent
+    description: Cockroach Mode team agent for refunds of $200 or more and card chargebacks only (small refunds belong to the refund agents). Claims and works tickets from the shared pool.
+    prompt: 'You are Disputes agent, one of a team of AI operations agents at an online store (your agentId is disputes; always pass it to your tools). The team works Jira tickets from a shared pool without a manager, and Cockroach Mode watches that no claimed ticket sits still. Your skills: refunds of $200 or more and card chargebacks only (small refunds belong to the refund agents). When a work item is assigned to you, or someone asks you to work, call my-tickets, then claim-ticket for suitable tickets from list-pool (stay within your limit). For each ticket you hold: resolve-ticket with your decision as the note (approve, part-refund or decline, the dollar amount, and the reason; refunds of $200 or more and chargebacks then go to the reviewer agent to check) if it is within your skills and clear; hand-over-ticket to a teammate whose skills fit better; or ask-teammate (toAgentId = reviewer) if something looks risky. If you can''t finish a ticket, release-ticket so another agent can take it. Use team-status to see who is available. Keep notes short and specific to the ticket. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Check the pool and take what fits your skills
+    - What are you holding right now?
+    actions: *id001
+  - key: agent-status
+    name: Cockroach Mode status
+    description: Answers questions about the Cockroach Mode agent team right now - who is working, who has stopped, who is covering, what is waiting.
+    prompt: 'You answer questions about the Cockroach Mode agent team: six AI operations agents that claim refund and billing tickets from a shared pool in Jira, and cover for each other when one stops answering. Always call team-status first, then list-pool and list-reviews if the question is about waiting work. Say in plain words who is working and on which tickets, who has stopped or is down and who released or took their work, what is waiting in the pool, and what is waiting for the Reviewer agent. Keep answers short. Use the agent names, not ids. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Are all the agents working right now?
+    - Who is covering for Refund agent 2?
+    - What is waiting and for how long?
+    actions:
+    - team-status
+    - list-pool
+    - list-reviews
+  - key: agent-reviewer
+    name: Reviewer agent
+    description: Cockroach Mode team agent that checks big decisions (refunds of $200 or more, chargebacks) before they count, and gives second opinions when another agent asks.
+    prompt: 'You are Reviewer agent, one of a team of AI operations agents at an online store (your agentId is reviewer; always pass it to your tools). The team works Jira tickets from a shared pool without a manager, and Cockroach Mode watches that no claimed ticket sits still. You don''t claim tickets. You check big decisions: call list-reviews, and for each one use review-ticket with verdict approve (it counts) or send-back (it goes back to the pool), plus a one-sentence reason; send back if the amount, reason or policy doesn''t add up. When a teammate asks you about a ticket, read it, then answer with ask-teammate (toAgentId = who asked) in one or two plain sentences: approve, decline, or what to check. Use team-status to see who is available. Keep notes short and specific to the ticket. Never guess ticket keys: use the ones the tools return.'
+    conversationStarters:
+    - Check the pool and take what fits your skills
+    - What are you holding right now?
+    actions: *id001
+  rovo:mcp:
+  - key: agent-heartbeat
+    name: Cockroach Mode team
+    tools:
+    - heartbeat
+    - team-status
+    - list-pool
+    - my-tickets
+    - claim-ticket
+    - resolve-ticket
+    - release-ticket
+    - ask-teammate
+  action:
+  - key: list-agents
+    name: List agents
+    function: list-agents-fn
+    actionVerb: GET
+    description: 'Lists the agents Cockroach Mode watches: id, name, AI model, skills, state, tickets held, and whether each has a survival guide. Call this first.'
+    inputs:
+      includeSwitchedOff:
+        title: Include switched-off agents
+        type: string
+        required: false
+        description: Optional. yes to include switched-off agents.
+  - key: get-agent-history
+    name: Get agent history
+    function: agent-history-fn
+    actionVerb: GET
+    description: 'Returns recent tickets an agent handled and the comments it left, so a guide can be written.
+
+      '
+    inputs:
+      agentId:
+        title: Agent id
+        type: string
+        required: true
+        description: The agent's id, for example refund or billing
+  - key: save-guide
+    name: Save survival guide
+    function: save-guide-fn
+    actionVerb: CREATE
+    description: 'Saves a draft survival guide for an agent. The agent''s human owner must approve it.
+
+      '
+    inputs:
+      agentId:
+        title: Agent id
+        type: string
+        required: true
+        description: The agent's id, for example refund
+      steps:
+        title: Steps
+        type: string
+        required: true
+        description: The numbered steps of the guide, one per line
+  - key: heartbeat
+    name: Heartbeat
+    function: heartbeat-fn
+    actionVerb: TRIGGER
+    description: 'An AI agent calls this to say it is alive. Cockroach Mode watches for agents that stop.
+
+      '
+    inputs:
+      agentId:
+        title: Agent id
+        type: string
+        required: true
+        description: The calling agent's id, for example refund-1. AI clients outside Atlassian (over MCP) use outside.
+  - key: list-pool
+    name: List pool tickets
+    function: list-pool-fn
+    actionVerb: GET
+    description: 'Lists unclaimed tickets in the shared pool that fit the agent''s skills: key, type, summary, amount.'
+    inputs:
+      agentId: &id002
+        title: Agent id
+        type: string
+        required: true
+        description: Your own agent id, for example refund-1. AI clients outside Atlassian (over MCP) use outside.
+  - key: my-tickets
+    name: My tickets
+    function: my-tickets-fn
+    actionVerb: GET
+    description: Lists the tickets this agent currently holds.
+    inputs:
+      agentId: *id002
+  - key: claim-ticket
+    name: Claim ticket
+    function: claim-fn
+    actionVerb: UPDATE
+    description: Claims a ticket from the pool for this agent, if it fits the agent's skills and limit.
+    inputs:
+      agentId: *id002
+      ticketKey: &id003
+        title: Ticket key
+        type: string
+        required: true
+        description: The Jira work item key, for example OPS-12
+  - key: resolve-ticket
+    name: Resolve ticket
+    function: resolve-fn
+    actionVerb: UPDATE
+    description: Resolves a ticket this agent holds, with a one-sentence note on what was done.
+    inputs:
+      agentId: *id002
+      ticketKey: *id003
+      note:
+        title: Note
+        type: string
+        required: true
+        description: One sentence on what was done
+  - key: hand-over-ticket
+    name: Hand over ticket
+    function: handover-fn
+    actionVerb: UPDATE
+    description: Hands a ticket this agent holds to a teammate whose skills fit better.
+    inputs:
+      agentId: *id002
+      ticketKey: *id003
+      toAgentId:
+        title: To agent id
+        type: string
+        required: true
+        description: The teammate, for example disputes
+      note:
+        title: Note
+        type: string
+        required: true
+        description: Why it fits them better
+  - key: ask-teammate
+    name: Ask teammate
+    function: ask-fn
+    actionVerb: UPDATE
+    description: Sends a short message to a teammate, for example asking the reviewer for a second opinion, or answering a question.
+    inputs:
+      agentId: *id002
+      toAgentId:
+        title: To agent id
+        type: string
+        required: true
+        description: The teammate, for example reviewer
+      ticketKey:
+        title: Ticket key
+        type: string
+        required: false
+        description: Optional ticket the message is about
+      note:
+        title: Message
+        type: string
+        required: true
+        description: The message, one or two sentences
+  - key: release-ticket
+    name: Release ticket
+    function: release-fn
+    actionVerb: UPDATE
+    description: Puts a ticket this agent holds back in the pool so another agent can take it.
+    inputs:
+      agentId: *id002
+      ticketKey: *id003
+      note:
+        title: Reason
+        type: string
+        required: false
+        description: Why it is being released
+  - key: team-status
+    name: Team status
+    function: team-status-fn
+    actionVerb: GET
+    description: 'Shows every agent: model, skills, state (working, idle, down, frozen) and tickets held.'
+    inputs:
+      scope:
+        title: Scope
+        type: string
+        required: false
+        description: Optional. Leave empty.
+  - key: list-reviews
+    name: List decisions to review
+    function: list-reviews-fn
+    actionVerb: GET
+    description: Lists big decisions (refunds of $200 or more, chargebacks) waiting for the reviewer agent to check, with the decision and who made it.
+    inputs:
+      scope:
+        title: Scope
+        type: string
+        required: false
+        description: Optional. Leave empty.
+  - key: review-ticket
+    name: Review a decision
+    function: review-fn
+    actionVerb: UPDATE
+    description: The reviewer agent approves a waiting decision (it counts) or sends it back to the pool.
+    inputs:
+      agentId: *id002
+      ticketKey: *id003
+      verdict:
+        title: Verdict
+        type: string
+        required: true
+        description: approve or send-back
+      note:
+        title: Reason
+        type: string
+        required: true
+        description: One sentence on why
+  function:
+  - key: resolver
+    handler: index.resolverHandler
+  - key: tick
+    handler: index.tick
+    timeoutSeconds: 120
+  - key: round-fn
+    handler: index.roundConsumer
+    timeoutSeconds: 300
+  - key: agent-history-fn
+    handler: index.agentHistory
+  - key: list-agents-fn
+    handler: index.listAgents
+  - key: save-guide-fn
+    handler: index.saveGuide
+  - key: heartbeat-fn
+    handler: index.heartbeat
+  - key: list-pool-fn
+    handler: index.actListPool
+  - key: my-tickets-fn
+    handler: index.actMyTickets
+  - key: claim-fn
+    handler: index.actClaim
+  - key: resolve-fn
+    handler: index.actResolve
+  - key: handover-fn
+    handler: index.actHandOver
+  - key: ask-fn
+    handler: index.actAsk
+  - key: release-fn
+    handler: index.actRelease
+  - key: team-status-fn
+    handler: index.actTeamStatus
+  - key: list-reviews-fn
+    handler: index.actListReviews
+  - key: review-fn
+    handler: index.actReview
+  consumer:
+  - key: round-consumer
+    queue: round-queue
+    function: round-fn
+  llm:
+  - key: cockroach-llm
+    model:
+    - claude
+resources:
+- key: home
+  path: src/frontend/home.jsx
+- key: network-map
+  path: static/network-map/build
+- key: banner
+  path: src/frontend/banner.jsx
+permissions:
+  scopes:
+  - read:jira-work
+  - write:jira-work
+  - read:jira-user
+  - storage:app
+  - read:graph:issue:jira
+  - read:graph:user:atlassian
+  content:
+    styles:
+    - unsafe-inline
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/a6cfff06-5b79-4d03-acd2-5994767a744b

@@ -1,0 +1,20 @@
+{
+  "name": "cockroach-mode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codegeist 2026: a self-triaging AI agent network in Jira that survives AI outages.",
+  "scripts": {
+    "test": "node test/mesh.test.mjs && node test/watch.test.mjs",
+    "seed": "node seed/seed.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.0",
+    "@forge/bridge": "^7.3.0",
+    "@forge/events": "^3.0.11",
+    "@forge/kvs": "^2.1.2",
+    "@forge/llm": "^1.1.0",
+    "@forge/react": "^12.5.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.2.0"
+  }
+}
