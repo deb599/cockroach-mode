@@ -12,7 +12,7 @@ Cockroach Mode is a self-triaging AI agent network in Jira that survives AI outa
 - **Demo video (3 min 14 s):** VIDEO_LINK
 - **MCP server URL:** `https://mcp.atlassian.com/forge/a6cfff06-5b79-4d03-acd2-5994767a744b`
 
-All tickets are made-up demo data. No money moves.
+All tickets are made-up demo data. 
 
 ---
 
