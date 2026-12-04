@@ -27,14 +27,7 @@ When an agent goes dark, the work keeps moving in four steps:
 
 The app watches every ticket an agent holds with plain code, not AI, so watching costs nothing. An agent that stops without warning is caught after two rounds. Every ticket says who actioned it: the agent, its decision and who checked it, or the person who pressed Done.
 
-| | |
-|---|---|
-| ![Overflow agent over MCP](docs/03-overflow-agent-over-mcp.jpg) | ![The ticket says why the person was picked](docs/05-ticket-says-why-and-steps.jpg) |
-| ![Outage over](docs/08-outage-over.jpg) | ![Ask the Rovo agent](docs/10-rovo-who-should-take-it.jpg) |
-
----
-
-## Try it (about 5 minutes)
+## Try it 
 
 1. Open the [install link](#cockroach-mode) above, pick your Jira site and click **Install**.
 2. In Jira, create a team-managed Kanban space (or use any space).
