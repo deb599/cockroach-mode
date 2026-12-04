@@ -1,0 +1,233 @@
+:root{--ink:#172B4D;--soft:#44546F;--blue:#0C66E4;--panel:#F7F8F9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+#app{padding:24px 32px;max-width:1280px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:14px;margin:0 0 8px}
+.muted{color:var(--soft);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:14px}
+button{font:inherit;border:0;border-radius:4px;padding:8px 14px;cursor:pointer;margin-left:6px}
+button.primary{background:var(--blue);color:#fff;font-weight:600}
+button.danger{background:#C9372C;color:#fff;font-weight:600}
+button.subtle{background:transparent;color:var(--soft)}
+button:disabled{opacity:.55;cursor:default}
+.verdict{border-radius:6px;padding:10px 14px;font-weight:600;margin-bottom:12px}
+.v-ok{background:#DCFFF1;color:#216E4E}.v-warn{background:#FFF7D6;color:#7F5F01}.v-on{background:#FFECEB;color:#AE2E24}.v-info{background:#E9F2FF;color:#0055CC}
+.main{display:flex;flex-direction:column;gap:12px}
+.map{position:relative;background:#0B1220;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(9,30,66,.25)}
+.map svg{width:100%;height:auto;display:block}
+.bubble{position:absolute;max-width:260px;background:#fff;color:#172B4D;border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35);animation:pop .4s ease-out both}
+.bubble.alarm{background:#FFD5D2;font-weight:600}
+.bubble.human{background:#DCFFF1}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.side{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;align-items:start}
+.box{background:var(--panel);border-radius:6px;padding:12px 14px}
+.clock .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.clock ol{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.chat p{margin:0 0 8px;font-size:13px;line-height:1.4}
+.chat .who{font-weight:600}
+.chat .alarm{color:#AE2E24}
+.chat .human{color:#216E4E}
+.legend{font-size:12px;color:var(--soft);margin-top:8px}
+.bubble.claim,.bubble.resolve{background:#DCFFF1}
+.bubble.handover{background:#E9F2FF}
+.bubble.ask,.bubble.reply{background:#FFF7D6}
+.bubble.release{background:#FFD5D2;font-weight:600}
+.chat .release{color:#AE2E24}
+.chat .ask,.chat .reply{color:#7F5F01}
+
+.intro{font-size:15px;margin:0 0 12px}
+.setup{display:flex;gap:10px;align-items:center;margin:8px 0 16px}
+.setup select{font:inherit;padding:8px 10px;border:1px solid #8590A2;border-radius:4px;min-width:260px}
+.top .muted{max-width:640px}
+button.switch{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--soft);padding:6px 4px;margin-top:6px}
+button.switch .knob{width:30px;height:16px;border-radius:999px;background:#C7D1DB;position:relative;transition:background .2s}
+button.switch .knob::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .2s}
+button.switch.on .knob{background:#22A06B}
+button.switch.on .knob::after{left:16px}
+.top > div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+button.warn{background:#F5CD47;color:#172B4D;font-weight:600}
+.stake{font-size:16px;font-weight:700;color:#AE2E24;margin-top:4px}
+.rulecard{border-left:4px solid #0C66E4;background:#E9F2FF;color:#172B4D;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:14px;line-height:1.45;animation:pop .4s ease-out both}
+
+.tagline{font-size:20px;font-weight:700;margin:0 0 2px;color:#172B4D}
+.without{font-size:13px;color:var(--soft);margin:6px 0 0;font-style:italic}
+.between{background:#FFF7D6;border-radius:6px;padding:8px 10px;margin-bottom:10px}
+.between .who{font-weight:700;font-size:13px;color:#7F5F01}
+.between p{margin:2px 0 0;font-size:14px;line-height:1.4}
+.chat p{font-size:13px}
+
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.maphead h2{font-size:16px;margin:0}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft)}
+.key .k{display:inline-flex;align-items:center;gap:6px}
+.key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@media (max-width:900px){.side{grid-template-columns:1fr}}
+
+.actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+button.play{background:#172B4D;color:#fff;font-weight:600}
+button.link{background:transparent;color:var(--blue);padding:2px 4px;font-size:13px;text-decoration:underline}
+button.light{background:rgba(255,255,255,.15);color:#fff;margin-left:10px;padding:4px 10px}
+.stages{display:flex;gap:6px;list-style:none;padding:0;margin:4px 0 12px;flex-wrap:wrap}
+.stages li{display:flex;align-items:center;gap:6px;font-size:13px;color:#8590A2;background:#F1F2F4;border-radius:999px;padding:5px 12px 5px 6px}
+.stages li .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#DCDFE4;color:#44546F;font-weight:700;font-size:12px}
+.stages li.done{color:#216E4E;background:#DCFFF1}.stages li.done .n{background:#22A06B;color:#fff}
+.stages li.now{color:#fff;background:#0C66E4;font-weight:600}.stages li.now .n{background:#fff;color:#0C66E4}
+.playbar{background:#172B4D;color:#fff;border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.checks{background:#fff;border:1px solid #DCDFE4;border-radius:8px;padding:12px 16px;margin-bottom:12px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;border-bottom:1px solid #F1F2F4}
+.check .mark{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none;color:#fff}
+.check.ok .mark{background:#22A06B}.check.bad .mark{background:#C9372C}.check.info .mark{background:#8590A2}
+.check .fix{color:var(--soft);font-size:13px;margin-top:2px}
+.src{font-size:12px;color:var(--soft);margin:0 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.person{font-size:15px;font-weight:600;margin:0 0 4px}
+.clock .big{font-size:34px}
+.clock ol{font-size:13px}
+.chat p{font-size:13px}
+
+.impact{display:flex;align-items:stretch;gap:12px;margin:0 0 14px;padding:14px;border-radius:12px;background:#AE2E24;color:#fff;box-shadow:0 6px 20px rgba(174,46,36,.25);animation:pop .4s ease-out both}
+.impact.covered{background:#1F845A;box-shadow:0 6px 20px rgba(31,132,90,.25)}
+.impact .tag{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.85;padding:2px 4px}
+.impact .tile{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center}
+.impact .tile .v{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.impact .tile .l{font-size:14px;font-weight:600;opacity:.9;margin-top:6px}
+.impact .tile.money .v{color:#FFE7A3}
+.playbar.big{font-size:24px;padding:18px 22px;line-height:1.35}
+.playbar.big strong{font-size:24px}
+
+/* Compact layout (29 Nov): full width, buttons in a row, links as chips, map beside the panels. */
+#app{max-width:none;padding:12px 20px}
+.top{align-items:center;margin-bottom:8px;gap:16px}
+.tagline{font-size:18px;line-height:1.3}
+.top .muted{font-size:14px;max-width:none}
+.top > div:last-child,.actions{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.actions button{margin:0;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.tools button.link,.tools button.switch{margin:0;font-size:14px;font-weight:600;text-decoration:none;color:#0055CC;background:#E9F2FF;border:1.5px solid #85B8FF;border-radius:999px;padding:6px 14px;display:inline-flex;align-items:center;gap:8px}
+.tools button.link:hover,.tools button.switch:hover{background:#CCE0FF}
+.tools button.switch{color:#172B4D}
+.stages{margin:0 0 8px}
+.verdict,.rulecard,.playbar{padding:8px 12px;margin-bottom:8px}
+.main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(280px,1fr);gap:12px;align-items:start}
+.maphead{grid-column:1 / -1}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .box.chat{max-height:320px;overflow:auto}
+.legend{margin-top:6px}
+@media (max-width:1050px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1.4fr 1fr}}
+@media (max-width:760px){.side{grid-template-columns:1fr}}
+
+/* Bigger text outside the map (29 Nov), so the page reads well on video. */
+body{font-size:18px}
+.tagline{font-size:26px}
+.top .muted{font-size:19px}
+.actions button{font-size:18px;padding:10px 18px}
+.tools button.link,.tools button.switch{font-size:17px;padding:8px 16px}
+.stages li{font-size:16px;padding:6px 14px 6px 7px}
+.stages li .n{width:24px;height:24px;font-size:14px}
+.verdict{font-size:20px}
+.rulecard{font-size:18px}
+.playbar{font-size:19px}
+.playbar.big,.playbar.big strong{font-size:26px}
+.maphead h2{font-size:21px}
+.key{font-size:15px;gap:16px}
+.key i{width:12px;height:12px}
+.box h2{font-size:18px}
+.src{font-size:14px}
+.box,.box p,.box .muted{font-size:17px}
+.clock .big{font-size:36px}
+.clock ol{font-size:16px}
+.chat p,.between p{font-size:16px}
+.between .who{font-size:15px}
+.legend{font-size:15px}
+.impact .tag{font-size:14px}
+.impact .tile .v{font-size:52px}
+.impact .tile .l{font-size:17px}
+.checks,.check{font-size:17px}
+.check .fix{font-size:15px}
+.main{grid-template-columns:minmax(0,2.2fr) minmax(340px,1fr)}
+.side .box.chat{max-height:380px}
+@media (max-width:1150px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1.4fr 1fr}}
+@media (max-width:800px){.side{grid-template-columns:1fr}}
+.person{font-size:18px}
+
+/* Fluid size (29 Nov, 3:25 pm): text grows with the screen (about double on a big monitor),
+   the map takes the full width, and the panels sit in a row under it, using the space below. */
+html{font-size:clamp(16px,1.25vw,40px)}
+body{font-size:1rem}
+#app{padding:.6rem 1.1rem}
+.top{gap:1rem;margin-bottom:.5rem}
+.tagline{font-size:1.55rem}
+.top .muted{font-size:1.05rem}
+.actions{gap:.5rem}
+.actions button{font-size:1.05rem;padding:.55rem 1rem;border-radius:.35rem}
+.tools{gap:.5rem;margin-bottom:.6rem}
+.tools button.link,.tools button.switch{font-size:.95rem;padding:.4rem .95rem;border-width:2px}
+button.switch .knob{width:2.1rem;height:1.1rem}
+button.switch .knob::after{width:.8rem;height:.8rem;top:.15rem;left:.15rem}
+button.switch.on .knob::after{left:1.15rem}
+.stages{gap:.4rem;margin-bottom:.5rem}
+.stages li{font-size:.92rem;padding:.35rem .85rem .35rem .4rem;gap:.4rem}
+.stages li .n{width:1.4rem;height:1.4rem;font-size:.8rem}
+.verdict{font-size:1.1rem;padding:.5rem .8rem;margin-bottom:.5rem}
+.rulecard{font-size:1rem;padding:.5rem .8rem;margin-bottom:.5rem}
+.playbar{font-size:1.1rem;padding:.55rem .9rem;margin-bottom:.5rem}
+.playbar.big,.playbar.big strong{font-size:1.45rem}
+button.light{font-size:.95rem}
+.impact{gap:.7rem;padding:.7rem;margin-bottom:.6rem}
+.impact .tag{font-size:.8rem}
+.impact .tile{padding:.5rem .9rem}
+.impact .tile .v{font-size:2.8rem}
+.impact .tile .l{font-size:.95rem}
+.maphead h2{font-size:1.2rem}
+.key{font-size:.85rem;gap:.9rem}
+.key i{width:.7rem;height:.7rem}
+.main{display:flex;flex-direction:column;gap:.6rem}
+.map{border-radius:.8rem}
+.side{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:.6rem;align-items:stretch}
+.side .box.chat{max-height:none}
+.box{padding:.7rem .9rem;border-radius:.4rem}
+.box h2{font-size:1.05rem;margin-bottom:.4rem}
+.box,.box p,.box .muted{font-size:1rem}
+.src{font-size:.78rem}
+.person{font-size:1.05rem}
+.clock .big{font-size:2rem}
+.clock ol{font-size:.92rem}
+.chat p,.between p{font-size:.95rem}
+.between .who,.chat .who{font-size:.92rem}
+.legend{font-size:.8rem}
+.checks,.check{font-size:1rem}
+.check .fix{font-size:.88rem}
+.setup select{font-size:1rem}
+@media (max-width:900px){.side{grid-template-columns:1fr}}
+/* Map beside the panels on wide screens; under them on narrow ones. */
+.main{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:.7rem;align-items:start}
+.maphead{grid-column:1 / -1;justify-content:flex-start;gap:1.2rem}
+.side{display:flex;flex-direction:column;gap:.6rem}
+.side .box.chat{max-height:24rem;overflow:auto}
+@media (max-width:1100px){.main{display:flex;flex-direction:column;align-items:stretch}.side{display:grid;grid-template-columns:1fr 1.6fr 1fr}.side .box.chat{max-height:none}}
+@media (max-width:760px){.side{grid-template-columns:1fr}}
+
+.playbar .wait{display:block;width:100%;font-size:.85em;opacity:.8;margin-top:.25rem}
+
+/* Agent on/off switches */
+.agentbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .6rem}
+.agentbar .lbl{font-size:.9rem;font-weight:700;color:var(--soft);margin-right:.2rem}
+button.agentchip{margin:0;display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:600;padding:.35rem .85rem;border-radius:999px;background:#DCFFF1;color:#216E4E;border:2px solid #4BCE97}
+button.agentchip i{width:.65rem;height:.65rem;border-radius:50%;background:#22A06B;display:inline-block}
+button.agentchip.off{background:#FFF7D6;color:#7F5F01;border-color:#F5CD47}
+button.agentchip.off i{background:#E2B203}
+button.agentchip:hover{filter:brightness(.96)}
+
+.autostop{display:block;font-size:.8rem;color:var(--soft,#626F86);margin-top:.3rem;text-align:right}
+a.tkt{color:#0C66E4;font-weight:600;text-decoration:underline;cursor:pointer}a.tkt:hover{color:#0055CC}
+
+/* Impact strip: one slim line, not a wall of tiles */
+div.impact{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 36px!important;padding:20px 26px!important;border-radius:14px;margin:0 0 14px!important;max-width:1400px}
+div.impact .tag{writing-mode:horizontal-tb!important;transform:none!important;font-size:18px!important;font-weight:800;letter-spacing:.5px;text-transform:none;padding:8px 18px!important;background:rgba(0,0,0,.2);border-radius:999px;opacity:1}
+div.impact .tile{flex:0 0 auto!important;background:none!important;padding:0!important;flex-direction:row!important;align-items:baseline;gap:6px;border-radius:0}
+div.impact .tile .v{font-size:44px!important;letter-spacing:0!important}
+div.impact .tile .l{font-size:20px!important;font-weight:600;margin:0!important}
+div.impact .hint{margin-left:auto;font-size:16px;opacity:.85;font-style:italic}
